@@ -1,0 +1,20 @@
+name: Unpack project files
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "d44a70fc97ea0dcd6a29012352f7493e74e35206bca59f8d5df3dafa3524381d  upload-9f27c136ce3ad6c4.zip" | sha256sum -c -
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          unzip -o -q upload-9f27c136ce3ad6c4.zip
+          rm upload-9f27c136ce3ad6c4.zip
+          git add -A
+          git commit -m "Unpack project files"
+          git push
