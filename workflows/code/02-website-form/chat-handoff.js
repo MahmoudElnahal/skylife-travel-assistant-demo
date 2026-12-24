@@ -1,0 +1,12 @@
+const f = $input.first().json;
+const phone = String(f.whatsapp || '').replace(/[^0-9+]/g, '');
+const lead = {};
+for (const k of ['name','email','nationality','destination','travel_date','travellers','special_needs']) if (f[k]) lead[k] = f[k];
+lead.whatsapp = phone;
+const booking = { ref: f.ref, status: 'طلب حجز', destination: f.destination, travel_date: f.travel_date, travellers: f.travellers };
+const parts = [f.destination, f.travel_date, f.travellers ? 'عدد المسافرين ' + f.travellers : '', f.special_needs].filter(Boolean).join('، ');
+const msg = 'هلا ' + f.name + '، وصلني طلبك من الفورم برقم ' + f.ref + (parts ? ': ' + parts : '') + '. ما يحتاج تعيد بياناتك. تبغى تعدل شي أو عندك سؤال؟';
+const h = f.h || 'nohandoff';
+const lead_id = 'F-' + phone.replace('+', '') + '-' + f.ref.slice(3);
+const data = JSON.stringify({ messages: [{ r: 'a', t: msg }], lead, booking, created: new Date().toISOString(), lead_id });
+return [{ json: { visitor: h, sid: h.slice(0, 10), title: (f.destination ? f.destination + ' · ' : '') + f.name, data } }];

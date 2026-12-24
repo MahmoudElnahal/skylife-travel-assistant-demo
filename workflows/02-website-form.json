@@ -1,0 +1,573 @@
+{
+  "name": "Skylife Demo - Website Form",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "سكاي لايف للعطلات",
+        "formDescription": "وين خاطرك تسافر؟ عبّي بياناتك ونتواصل وياك.\nللتعديل: أرسل بنفس رقم الواتساب.\nنسخة تجريبية غير رسمية، استخدم بيانات وهمية.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "الاسم بالكامل",
+              "fieldName": "name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "رقم الواتساب (مثال: +971501234567 أو +201001234567)",
+              "fieldName": "whatsapp",
+              "placeholder": "+971500000000",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "البريد الإلكتروني (اختياري)",
+              "fieldType": "email",
+              "fieldName": "email"
+            },
+            {
+              "fieldLabel": "الجنسية",
+              "fieldName": "nationality"
+            },
+            {
+              "fieldLabel": "الوجهة",
+              "fieldType": "dropdown",
+              "fieldName": "destination",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "تايلاند"
+                  },
+                  {
+                    "option": "ماليزيا"
+                  },
+                  {
+                    "option": "جورجيا"
+                  },
+                  {
+                    "option": "أذربيجان"
+                  },
+                  {
+                    "option": "قرغيزستان"
+                  },
+                  {
+                    "option": "كازاخستان"
+                  },
+                  {
+                    "option": "تركيا"
+                  },
+                  {
+                    "option": "إندونيسيا"
+                  },
+                  {
+                    "option": "المالديف"
+                  },
+                  {
+                    "option": "زنجبار"
+                  },
+                  {
+                    "option": "النمسا"
+                  },
+                  {
+                    "option": "إيطاليا"
+                  },
+                  {
+                    "option": "البرتغال"
+                  },
+                  {
+                    "option": "إسكتلندا"
+                  },
+                  {
+                    "option": "إسكندنافيا"
+                  },
+                  {
+                    "option": "أيسلندا"
+                  },
+                  {
+                    "option": "جزر الفارو"
+                  },
+                  {
+                    "option": "الهند"
+                  },
+                  {
+                    "option": "السعودية"
+                  },
+                  {
+                    "option": "أخرى"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "عدد الأشخاص المسافرين",
+              "fieldType": "number",
+              "fieldName": "travellers"
+            },
+            {
+              "fieldLabel": "تاريخ السفر التقريبي",
+              "fieldType": "date",
+              "fieldName": "travel_date"
+            },
+            {
+              "fieldLabel": "طلبات خاصة (غرف متجاورة، كرسي متحرك، فطور)",
+              "fieldType": "textarea",
+              "fieldName": "special_needs"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "أرسل طلبي ✈️",
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "✅ سجلنا طلبك، ومستشار السعادة بيتواصل وياك على الواتساب. ✏️ تبغي تعدل أو تضيف شي؟ افتح نفس الرابط مرة ثانية، اكتب اسمك ونفس رقم الواتساب، وغيّر بس اللي تبغاه. الخانات الفاضية تم مثل ما هي، وأي طلب خاص اكتبه في خانة الطلبات الخاصة."
+            }
+          },
+          "customCss": ":root{--font-family:'Tajawal','Cairo','Segoe UI',Tahoma,sans-serif;--color-background:#e8f4f8;--color-card-bg:#ffffff;--color-card-border:transparent;--color-card-shadow:rgba(11,79,108,0.18);--color-header:#0b4f6c;--color-header-subtext:#4b6b78;--color-label:#0b4f6c;--color-input-border:#cfe0e8;--color-focus-border:#f2a007;--color-submit-btn-bg:#0b4f6c;--color-submit-btn-text:#ffffff;--border-radius-card:20px;--border-radius-input:12px;--container-width:520px;} *{box-sizing:border-box;} body{direction:rtl;text-align:right;background:linear-gradient(160deg,#0b4f6c 0%,#1b9aaa 45%,#e8f4f8 100%) fixed;} .card{border-top:6px solid #f2a007;border-radius:20px!important;padding:26px 24px!important;} .form-header{text-align:center;} .form-header p{white-space:pre-line;line-height:1.8;font-size:15px;} .form-group{margin-bottom:4px!important;} input,select,textarea{background:#f8fcfd;font-size:16px!important;width:100%;max-width:100%;} input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0!important;width:100%!important;max-width:100%!important;min-height:48px;margin:0!important;text-align:right;} input[type=date]::-webkit-date-and-time-value{text-align:right;} #submit-btn{border-radius:14px!important;font-weight:700;width:100%;} #submit-btn:hover{background:#f2a007;color:#0b4f6c;} @media (max-width:600px){.container{width:100%!important;padding:12px!important;margin:0 auto!important;} .card{padding:20px 16px!important;width:100%!important;}}"
+        }
+      },
+      "id": "bda83a0b-55a2-45df-b4c9-b098e4f6cf38",
+      "name": "Website Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -128,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const f = $input.first().json;\nfunction tel(v, nat) {\n  let s = String(v || '').replace(/[\\u0660-\\u0669]/g, c => c.charCodeAt(0) - 1632).replace(/[^0-9+]/g, '');\n  const intl = s.startsWith('+') || s.startsWith('00');\n  let d = s.replace(/[^0-9]/g, '');\n  if (s.startsWith('00')) d = d.slice(2);\n  d = d.replace(/^9710?(?=1[0125]\\d{8}$)/, '20').replace(/^(971|966|20)0/, '$1');\n  let known = intl || /^(971|966|968|974|965|973)\\d{7,9}$|^201\\d{9}$/.test(d);\n  if (!known && /^0?1[0125]\\d{8}$/.test(d)) { d = '20' + d.replace(/^0/, ''); known = true; }\n  if (!known && /^0?5\\d{8}$/.test(d)) { d = (/سعود|saudi/i.test(nat || '') ? '966' : '971') + d.replace(/^0/, ''); known = true; }\n  if (d.length < 8 || d.length > 15) return '';\n  return (known ? '+' : '') + d;\n}\nconst phone = tel(f.whatsapp, f.nationality) || String(f.whatsapp || '').replace(/[^0-9+]/g, '');\nconst all = { firstname: f.name, phone: phone, email: f.email, travel_destination: f.destination, travel_date: f.travel_date, travellers_count: f.travellers };\nconst hs = {};\nfor (const k in all) { if (all[k]) hs[k] = all[k]; }\nconst ref = f.ref || '';\nconst lead_id = 'F-' + phone.replace('+', '') + (ref ? '-' + ref.slice(3) : '');\nreturn [{ json: { lead_id, ref, name: f.name, whatsapp: phone, nationality: f.nationality, destination: f.destination, travel_date: f.travel_date, travellers: f.travellers, special_needs: f.special_needs, hs } }];"
+      },
+      "id": "e2f8e220-82b9-4af2-ace3-111f12872bab",
+      "name": "Prepare Form Lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        176,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "lead_id"
+          ],
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "id": "851281fa-1145-4b25-a5ce-a784fd4b3d85",
+      "name": "Save Lead to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/contacts/search",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ filterGroups: [{ filters: [{ propertyName: \"phone\", operator: \"EQ\", value: $(\"Prepare Form Lead\").first().json.whatsapp }] }] }) }}",
+        "options": {}
+      },
+      "id": "5f59a970-9a57-4694-b66f-f6ba85711a82",
+      "name": "Find Contact by Phone",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        672,
+        0
+      ],
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "REPLACE_ME",
+          "name": "HubSpot private app"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "={{ $json.total > 0 ? \"PATCH\" : \"POST\" }}",
+        "url": "={{ \"https://api.hubapi.com/crm/v3/objects/contacts\" + ($json.total > 0 ? \"/\" + $json.results[0].id : \"\") }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ properties: $(\"Prepare Form Lead\").first().json.hs }) }}",
+        "options": {}
+      },
+      "id": "05fad485-1a73-4ee3-b9c7-fb2087952f1e",
+      "name": "Create or Update Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        896,
+        0
+      ],
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "REPLACE_ME",
+          "name": "HubSpot private app"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "options": {}
+      },
+      "id": "3a05e2d2-c3ea-4d96-a226-12440e7b50ac",
+      "name": "Read Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        304
+      ],
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const n = $('Prepare Form Lead').first().json;\nconst old = $input.all().map(i => i.json).find(r => r.lead_id === n.lead_id);\nconst row = { lead_id: n.lead_id, source: 'Form', handoff: 'yes', status: old ? 'طلب تعديل' : 'طلب حجز' };\nif (!old) { row.timestamp = new Date().toISOString(); row.urgent = 'no'; }\nif (n.ref) row.booking_ref = n.ref;\nfor (const k of ['name','whatsapp','nationality','destination','travel_date','travellers','special_needs']) { if (n[k]) row[k] = n[k]; }\nif (n.hs.email) row.email = n.hs.email;\nconst m = { ...(old || {}), ...row };\nrow.lead_score = (m.destination && m.travel_date && m.travellers) ? 'hot' : 'warm';\nif (row.whatsapp) row.whatsapp = \"'\" + row.whatsapp;\nreturn [{ json: row }];"
+      },
+      "id": "8f3eeef8-8bc8-4c3b-8aeb-2df32a21818f",
+      "name": "Merge With Saved",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        656,
+        304
+      ]
+    },
+    {
+      "id": "9552e8bd-a510-41f3-a114-369c37628804",
+      "name": "Form Page",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        400
+      ],
+      "parameters": {
+        "httpMethod": "GET",
+        "options": {},
+        "path": "skylife-form",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "55d1edb3-b362-4fd2-b4cf-58f60bc0af5d",
+      "name": "Send Form Page",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        260,
+        400
+      ],
+      "parameters": {
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              }
+            ]
+          }
+        },
+        "respondWith": "text",
+        "responseBody": "<!DOCTYPE html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>سكاي لايف | خطط رحلتك (نموذج تجريبي)</title><link href=\"https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap\" rel=\"stylesheet\"><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Tajawal,Tahoma,sans-serif;background:#eef6f8;color:#12303d;line-height:1.6}.hero{background:radial-gradient(circle at 15% 20%,#2cc0cd 0,transparent 45%),linear-gradient(150deg,#06354b,#0b4f6c 55%,#1a9aaa);color:#fff;padding:18px 18px 90px;position:relative;overflow:hidden}.w{max-width:640px;margin:0 auto;position:relative;z-index:1}.logo{background:#fff;border-radius:14px;padding:6px 12px;display:inline-block}.logo img{height:40px;display:block}.hero h1{font-size:clamp(30px,8vw,46px);font-weight:800;line-height:1.25;margin-top:20px}.hero h1 b{color:#ffc23d}.hero p{opacity:.9;margin-top:6px}.sun{position:absolute;width:190px;height:190px;border-radius:50%;background:linear-gradient(#ffd36b,#f5a000);left:-50px;top:40px;opacity:.85}.wave{position:absolute;bottom:-1px;left:0;width:100%;height:60px}main{max-width:640px;margin:-55px auto 0;padding:0 14px 40px;position:relative;z-index:2}.card{background:#fff;border-radius:22px;padding:20px 16px;margin-bottom:14px;box-shadow:0 12px 30px rgba(6,53,75,.10)}h2{font-size:19px;font-weight:800;display:flex;gap:10px;align-items:center;margin-bottom:14px}h2 span{width:30px;height:30px;border-radius:50%;background:#f5a000;color:#fff;display:grid;place-items:center;font-size:15px}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.t{border:0;border-radius:16px;height:92px;color:#fff;font:800 17px Tajawal,sans-serif;text-align:right;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;position:relative;transition:.18s}.t small{font-weight:500;font-size:11px;opacity:.85;letter-spacing:1px;direction:ltr;text-align:right}.t.on{outline:4px solid #f5a000;outline-offset:2px;transform:translateY(-3px)}.t.on:after{content:'✓';position:absolute;top:8px;left:10px;background:#f5a000;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px}label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,select,textarea{width:100%;font:16px Tajawal,sans-serif;border:2px solid #dbe9ec;border-radius:14px;padding:12px;background:#f8fcfd;color:#12303d}input:focus,select:focus,textarea:focus{outline:0;border-color:#1a9aaa;background:#fff}.row{display:flex;gap:8px;direction:ltr}.row select{width:128px;flex:none}.step{display:flex;align-items:center;justify-content:space-between;background:#f8fcfd;border:2px solid #dbe9ec;border-radius:14px;padding:6px}.step button{width:42px;height:42px;border:0;border-radius:11px;background:#0b4f6c;color:#fff;font-size:22px;cursor:pointer}.step b{font-size:22px}.chips{display:flex;flex-wrap:wrap;gap:8px}.c{border:2px solid #dbe9ec;background:#fff;border-radius:30px;padding:7px 14px;font:700 14px Tajawal,sans-serif;color:#0b4f6c;cursor:pointer}.c.on{background:#0b4f6c;border-color:#0b4f6c;color:#fff}.go{width:100%;border:0;border-radius:18px;padding:17px;font:800 19px Tajawal,sans-serif;color:#12303d;background:linear-gradient(90deg,#ffc23d,#f5a000);box-shadow:0 10px 24px rgba(245,160,0,.4);cursor:pointer}.go:disabled{opacity:.6}.err{color:#c0392b;font-weight:700;text-align:center;min-height:26px}.note{text-align:center;font-size:12px;color:#6b8590;margin-top:12px}.ticket{display:none;text-align:center}.ticket .ok{width:72px;height:72px;margin:0 auto 10px;border-radius:50%;background:#16a06a;color:#fff;font-size:38px;display:grid;place-items:center}.pass{border:2px dashed #1a9aaa;border-radius:18px;padding:14px;margin:14px 0;text-align:right}.pass div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #edf3f5}.a{display:block;text-decoration:none;border-radius:14px;padding:13px;margin-top:8px;font-weight:800;background:#0b4f6c;color:#fff}.a.g{background:#e6f5f7;color:#0b4f6c}.end{background:#e7f7ef;color:#0f7a50;border-radius:14px;padding:12px;font-weight:800;margin-top:10px}.opt{font-size:13px;color:#6b8590;margin:14px 0 2px}</style></head><body><header class=\"hero\"><div class=\"sun\"></div><div class=\"w\"><h1>وين خاطرك<br><b>تسافر هالمرة؟</b></h1><p>عبّي طلبك في دقيقة، ومستشار السعادة يتواصل وياك.</p></div><svg class=\"wave\" viewBox=\"0 0 400 60\" preserveAspectRatio=\"none\"><path d=\"M0 35C80 70 160 0 250 25S360 55 400 25V60H0Z\" fill=\"#eef6f8\"/></svg></header><main><form id=\"f\" novalidate><section class=\"card\"><h2><span>1</span>اختار وجهتك</h2><div class=\"tiles\" id=\"tiles\"></div></section><section class=\"card\"><h2><span>2</span>تفاصيل الرحلة</h2><label>عدد المسافرين</label><div class=\"step\"><button type=\"button\" id=\"plus\">+</button><b id=\"n\">2</b><button type=\"button\" id=\"minus\">−</button></div><label for=\"d\">تاريخ السفر التقريبي</label><input type=\"date\" id=\"d\"><label>طلبات خاصة</label><div class=\"chips\" id=\"chips\"></div><textarea id=\"sp\" rows=\"2\" placeholder=\"شي ثاني تبغاه؟\" style=\"margin-top:10px\"></textarea></section><section class=\"card\"><h2><span>3</span>بياناتك</h2><label for=\"nm\">الاسم</label><input id=\"nm\" autocomplete=\"name\"><label for=\"ph\">رقم الواتساب</label><div class=\"row\"><select id=\"cc\"><option value=\"971\">🇦🇪 +971</option><option value=\"966\">🇸🇦 +966</option><option value=\"968\">🇴🇲 +968</option><option value=\"974\">🇶🇦 +974</option><option value=\"965\">🇰🇼 +965</option><option value=\"973\">🇧🇭 +973</option><option value=\"20\">🇪🇬 +20</option></select><input id=\"ph\" type=\"tel\" inputmode=\"numeric\" placeholder=\"501234567\"></div><label for=\"em\">الإيميل (اختياري)</label><input id=\"em\" type=\"email\" dir=\"ltr\"><label for=\"na\">الجنسية (اختياري)</label><input id=\"na\"></section><div class=\"err\" id=\"err\"></div><button class=\"go\" id=\"go\">أرسل طلبي</button></form><section class=\"card ticket\" id=\"done\"><div class=\"ok\">✓</div><h2 style=\"justify-content:center\">تم تسجيل طلبك</h2><p>مستشار السعادة بيتواصل وياك على الواتساب.</p><div class=\"end\">خلاص كذا، تقدر تقفل الصفحة.</div><div class=\"pass\" id=\"pass\"></div><p class=\"opt\">اختياري: عندك سؤال أو تبغى تعدل شي؟</p><a class=\"a g\" id=\"cl\" href=\"/webhook/skylife-saeed\" target=\"_top\">كمّل مع سعيد في الشات</a><a class=\"a g\" href=\"https://t.me/YOUR_BOT_USERNAME\" target=\"_blank\" rel=\"noopener\">أو على تيليجرام</a><a class=\"a g\" href=\"/webhook/skylife-form\" target=\"_top\">طلب جديد</a></section><p class=\"note\">نموذج تجريبي مقترح من محمود النحال، وليس موقعاً رسمياً للشركة. استخدم بيانات تجريبية.</p></main><script>var $=function(i){return document.getElementById(i)},dest='',n=2,sp=[];var H=Array.from(crypto.getRandomValues(new Uint8Array(16)),function(x){return (x+256).toString(16).slice(1)}).join('');[['تايلاند','THAILAND','#0e8f7e,#35c6a5'],['ماليزيا','MALAYSIA','#1d6fa5,#3fb0d8'],['جورجيا','GEORGIA','#2f7d4f,#8cc265'],['أذربيجان','AZERBAIJAN','#7a3e9d,#d0699b'],['قرغيزستان','KYRGYZSTAN','#355c7d,#6c8fb5'],['كازاخستان','KAZAKHSTAN','#2b7a8c,#77c4c8'],['تركيا','TURKIYE','#b23a48,#e8805a'],['إندونيسيا','INDONESIA','#c2641b,#f2b441'],['المالديف','MALDIVES','#0077b6,#48cae4'],['زنجبار','ZANZIBAR','#d9534f,#f5a000'],['إيطاليا','ITALY','#386641,#bc4749'],['أخرى','SURPRISE ME','#0b4f6c,#1a9aaa']].forEach(function(x){var b=document.createElement('button');b.type='button';b.className='t';b.style.background='linear-gradient(145deg,'+x[2]+')';b.innerHTML=x[0]+'<small>'+x[1]+'</small>';b.onclick=function(){dest=x[0];[].forEach.call($('tiles').children,function(c){c.classList.remove('on')});b.classList.add('on')};$('tiles').appendChild(b)});['غرف متجاورة','فطور مشمول','كرسي متحرك','أكل حلال','شهر عسل','رحلة عائلية'].forEach(function(t){var b=document.createElement('button');b.type='button';b.className='c';b.textContent=t;b.onclick=function(){b.classList.toggle('on');var i=sp.indexOf(t);i<0?sp.push(t):sp.splice(i,1)};$('chips').appendChild(b)});$('plus').onclick=function(){if(n<30)$('n').textContent=++n};$('minus').onclick=function(){if(n>1)$('n').textContent=--n};$('d').min=new Date().toISOString().slice(0,10);$('f').onsubmit=function(e){e.preventDefault();var num=$('ph').value.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/\\D/g,'').replace(/^0+/,'');var name=$('nm').value.trim();if(!name||num.length<7||num.length>11){$('err').textContent='اكتب اسمك ورقم واتساب صحيح';return}$('err').textContent='';$('go').disabled=true;$('go').textContent='جاري الإرسال...';var body={h:H,name:name,whatsapp:'+'+$('cc').value+num,email:$('em').value.trim(),nationality:$('na').value.trim(),destination:dest,travellers:n,travel_date:$('d').value,special_needs:sp.concat($('sp').value.trim()||[]).join('، ')};fetch(location.origin&&location.origin!=='null'?location.origin+'/webhook/skylife-form-api':'https://YOUR-N8N-INSTANCE/webhook/skylife-form-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(res){$('pass').textContent='';[['رقم الطلب',res.ref||''],['الاسم',body.name],['الواتساب',body.whatsapp],['الوجهة',dest||'نقترح لك'],['المسافرين',n],['التاريخ',body.travel_date||'مرن']].forEach(function(x){var d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');a.textContent=x[0];b.textContent=x[1];b.dir='auto';d.appendChild(a);d.appendChild(b);$('pass').appendChild(d)});$('cl').href='/webhook/skylife-saeed#v='+H;$('f').style.display='none';$('done').style.display='block';scrollTo(0,0)}).catch(function(){$('err').textContent='ما انرسل الطلب، جرّب مرة ثانية';$('go').disabled=false;$('go').textContent='أرسل طلبي'})};</script></body></html>"
+      }
+    },
+    {
+      "id": "6ac79bb2-d820-4728-abfd-5d3a031704c2",
+      "name": "Form API",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        600
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "options": {
+          "allowedOrigins": "*"
+        },
+        "path": "skylife-form-api",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "0d8ad321-e68f-452f-b3ee-db2cdb6cd89d",
+      "name": "From Web",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        600
+      ],
+      "parameters": {
+        "jsCode": "const b = $input.first().json.body || {};\nconst out = {};\nfor (const k of ['name','whatsapp','email','nationality','destination','travel_date','special_needs']) out[k] = String(b[k] || '').replace(/^[=+](?![0-9])/, '').slice(0, 200);\nout.travellers = Math.min(Math.max(Number(b.travellers) || 0, 0), 30);\nif (!out.name || out.whatsapp.replace(/[^0-9]/g, '').length < 8) throw new Error('name and phone required');\nout.ref = 'SL-' + String(Math.floor(1000 + Math.random() * 9000));\nout.h = /^[a-f0-9]{32}$/.test(String(b.h || '')) ? b.h : '';\nreturn [{ json: out }];"
+      }
+    },
+    {
+      "id": "dcd51fd0-fc92-45cb-940b-863b9a8ae5f4",
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        440,
+        520
+      ],
+      "parameters": {
+        "options": {},
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, ref: $(\"From Web\").first().json.ref }) }}"
+      }
+    },
+    {
+      "id": "c379fb00-1e1c-497a-ae1c-9be69a52c061",
+      "name": "Chat Handoff",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        720
+      ],
+      "parameters": {
+        "jsCode": "const f = $input.first().json;\nconst phone = String(f.whatsapp || '').replace(/[^0-9+]/g, '');\nconst lead = {};\nfor (const k of ['name','email','nationality','destination','travel_date','travellers','special_needs']) if (f[k]) lead[k] = f[k];\nlead.whatsapp = phone;\nconst booking = { ref: f.ref, status: 'طلب حجز', destination: f.destination, travel_date: f.travel_date, travellers: f.travellers };\nconst parts = [f.destination, f.travel_date, f.travellers ? 'عدد المسافرين ' + f.travellers : '', f.special_needs].filter(Boolean).join('، ');\nconst msg = 'هلا ' + f.name + '، وصلني طلبك من الفورم برقم ' + f.ref + (parts ? ': ' + parts : '') + '. ما يحتاج تعيد بياناتك. تبغى تعدل شي أو عندك سؤال؟';\nconst h = f.h || 'nohandoff';\nconst lead_id = 'F-' + phone.replace('+', '') + '-' + f.ref.slice(3);\nconst data = JSON.stringify({ messages: [{ r: 'a', t: msg }], lead, booking, created: new Date().toISOString(), lead_id });\nreturn [{ json: { visitor: h, sid: h.slice(0, 10), title: (f.destination ? f.destination + ' · ' : '') + f.name, data } }];"
+      }
+    },
+    {
+      "id": "f843bb8d-b4eb-42d1-ab28-7304149ae756",
+      "name": "Save Handoff",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        720
+      ],
+      "parameters": {
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "data": "={{ $json.data }}",
+            "sid": "={{ $json.sid }}",
+            "title": "={{ $json.title }}",
+            "visitor": "={{ $json.visitor }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_DATA_TABLE_ID"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "visitor",
+              "keyValue": "={{ $json.visitor }}"
+            },
+            {
+              "condition": "eq",
+              "keyName": "sid",
+              "keyValue": "={{ $json.sid }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "upsert",
+        "resource": "row"
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Website Form": {
+      "main": [
+        [
+          {
+            "node": "Prepare Form Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Lead to Sheet": {
+      "main": [
+        [
+          {
+            "node": "Find Contact by Phone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Contact by Phone": {
+      "main": [
+        [
+          {
+            "node": "Create or Update Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Form Lead": {
+      "main": [
+        [
+          {
+            "node": "Read Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Leads": {
+      "main": [
+        [
+          {
+            "node": "Merge With Saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge With Saved": {
+      "main": [
+        [
+          {
+            "node": "Save Lead to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Page": {
+      "main": [
+        [
+          {
+            "node": "Send Form Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form API": {
+      "main": [
+        [
+          {
+            "node": "From Web",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "From Web": {
+      "main": [
+        [
+          {
+            "node": "Prepare Form Lead",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Chat Handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Handoff": {
+      "main": [
+        [
+          {
+            "node": "Save Handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Handoff": {
+      "main": [
+        [
+          {
+            "node": "Respond OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

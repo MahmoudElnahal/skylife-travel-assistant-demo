@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سعيد | مستشار السعادة (نموذج تجريبي)</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Tajawal,Tahoma,sans-serif;background:linear-gradient(160deg,#0b4f6c,#1a9aaa);color:#12303d}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+#app{height:100%;height:100dvh;max-width:1080px;margin:auto;display:flex;background:#f4f8f9;overflow:hidden}
+#side{width:270px;background:#fff;border-left:1px solid #dbe6ea;display:flex;flex-direction:column;padding:12px;gap:10px}
+#new{background:#f5a000;color:#fff;font-weight:800;border-radius:12px;padding:12px}
+#list{overflow:auto;flex:1;display:flex;flex-direction:column;gap:6px}
+.item{display:flex;align-items:center;border:1px solid #dbe6ea;border-radius:10px;background:#fff}
+.item.on{border-color:#0b4f6c;background:#e8f4f7}
+.item .t{flex:1;text-align:right;background:none;padding:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#12303d}
+.item .x{background:none;color:#a33;padding:8px 10px}
+#main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{background:#fff;border-bottom:3px solid #f5a000;padding:10px 12px;display:flex;align-items:center;gap:10px}
+header img{height:38px;max-width:110px;object-fit:contain}
+header .who{flex:1;min-width:0}
+header b{display:block;color:#0b4f6c;font-size:17px}
+header small{color:#1d8a4e}
+header button{background:#e8f4f7;color:#0b4f6c;border-radius:10px;padding:8px 10px;font-weight:700}
+#menu{display:none}
+.demo{background:#fff6dd;color:#6b4a00;font-size:12px;text-align:center;padding:5px 8px}
+#card{display:none;margin:10px 12px 0;background:#fff;border:1px solid #dbe6ea;border-right:5px solid #f5a000;border-radius:12px;padding:10px 12px;font-size:14px}
+#card .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#card button,.chip{background:#e8f4f7;color:#0b4f6c;border-radius:20px;padding:7px 12px;font-weight:700;font-size:13px}
+#msgs{flex:1;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:84%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
+.a{align-self:flex-start;background:#fff;border:1px solid #dbe6ea;border-top-right-radius:4px}
+.u{align-self:flex-end;background:#0b4f6c;color:#fff;border-top-left-radius:4px}
+.typing{color:#5b7480}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;flex-shrink:0}
+.chip{white-space:nowrap;border:1px solid #bcd9e0}
+form{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dbe6ea}
+#in{flex:1;min-width:0;border:1px solid #c5d8de;border-radius:22px;padding:11px 16px;font-size:16px;outline:none}
+#in:focus{border-color:#1a9aaa}
+#send{background:#0b4f6c;color:#fff;border-radius:22px;padding:0 20px;font-weight:800}
+#send:disabled{opacity:.5}
+@media(max-width:720px){
+#side{position:fixed;top:0;bottom:0;right:0;z-index:5;transform:translateX(105%);transition:transform .2s;box-shadow:-8px 0 24px #0003}
+#side.open{transform:none}
+#menu{display:block}
+}
+</style></head><body>
+<div id="app">
+<aside id="side">
+<button id="new">+ محادثة جديدة</button>
+<div id="list"></div>
+<small style="color:#5b7480">مسح المحادثة ما يلغي الحجز. للإلغاء اطلبه من سعيد.</small>
+</aside>
+<div id="main">
+<header>
+<button id="menu" aria-label="المحادثات">☰</button>
+<div class="who"><b>سعيد · مستشار السعادة</b><small>● متصل الآن · مساعد ذكي</small></div>
+<button id="del">مسح</button>
+</header>
+<div class="demo">نموذج تجريبي مقترح من محمود النحال، وليس موقعاً رسمياً للشركة. استخدم بيانات تجريبية.</div>
+<div id="card"></div>
+<div id="msgs"></div>
+<div id="chips"></div>
+<form id="f"><input id="in" autocomplete="off" maxlength="800" placeholder="اكتب رسالتك لسعيد..."><button id="send" type="submit">إرسال</button></form>
+</div>
+</div>
+<script>
+var API='https://YOUR-N8N-INSTANCE/webhook/skylife-saeed-api';
+function rid(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a,function(x){return (x+256).toString(16).slice(1)}).join('')}
+var V='';
+V=(location.hash||'').replace('#v=','');
+if(!V||V.length<20){try{V=localStorage.getItem('sl_v')||''}catch(e){}}
+if(!V||V.length<20){V=rid()}
+try{localStorage.setItem('sl_v',V)}catch(e){}
+try{location.hash='v='+V}catch(e){}
+var chats=[],cur=null,busy=false;
+var $=function(i){return document.getElementById(i)};
+var HELLO='هلا والله، أنا سعيد مستشار السعادة. وين خاطرك تغير جو هالمرة؟';
+var START=['أبغي مكان دافي','عروض جورجيا','المالديف لشخصين','Do you speak English?'];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function fresh(){return {sid:rid().slice(0,10),title:'محادثة جديدة',messages:[],booking:null,quick:START,isNew:true}}
+function drawList(){var L=$('list');L.textContent='';chats.forEach(function(c){var d=el('div','item'+(c===cur?' on':''));var t=el('button','t',c.title);t.onclick=function(){cur=c;$('side').classList.remove('open');draw()};var x=el('button','x','✕');x.setAttribute('aria-label','مسح');x.onclick=function(){remove(c)};d.appendChild(t);d.appendChild(x);L.appendChild(d)})}
+function bubble(r,t){var b=el('div','m '+(r==='u'?'u':'a'),t);b.dir='auto';$('msgs').appendChild(b);return b}
+function drawCard(){var k=$('card'),b=cur.booking;k.textContent='';if(!b){k.style.display='none';return}k.style.display='block';k.appendChild(el('b','','طلبك '+b.ref+' · '+b.status));k.appendChild(el('div','',[b.destination,b.travel_date,b.travellers?b.travellers+' مسافرين':''].filter(Boolean).join(' · ')));if(b.status!=='ملغي'){var a=el('div','acts');[['تغيير الموعد','أبغي أغير موعد السفر'],['تعديل بياناتي','أبغي أعدل بياناتي'],['إلغاء الحجز','أبغي ألغي الحجز']].forEach(function(p){var n=el('button','',p[0]);n.onclick=function(){send(p[1])};a.appendChild(n)});k.appendChild(a)}}
+function draw(){drawList();drawCard();var M=$('msgs');M.textContent='';if(!(cur.messages[0]&&cur.messages[0].r==='a'))bubble('a',HELLO);cur.messages.forEach(function(m){bubble(m.r,m.t)});if(cur.wait){bubble('a','سعيد يكتب...').classList.add('typing')}var C=$('chips');C.textContent='';(cur.quick||[]).forEach(function(q){var n=el('button','chip',q);n.type='button';n.onclick=function(){send(q)};C.appendChild(n)});M.scrollTop=M.scrollHeight}
+function api(body){body.v=V;return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error('x');return r.json()})}
+function add(){$('side').classList.remove('open');var e=chats.filter(function(x){return !x.messages.length})[0];if(!e){e=fresh();chats.unshift(e)}cur=e;draw()}
+function remove(c){if(!confirm('تمسح هالمحادثة؟'))return;if(!c.isNew){api({action:'delete',sid:c.sid}).catch(function(){})}chats=chats.filter(function(x){return x!==c});if(cur===c){cur=chats[0]||null}if(!cur){add()}else{draw()}}
+function send(text){text=(text||'').trim();if(!text||busy)return;busy=true;$('send').disabled=true;var c=cur;c.messages.push({r:'u',t:text});c.quick=[];c.wait=true;draw();api({action:'send',sid:c.sid,text:text}).then(function(d){if(d.error){c.messages.push({r:'a',t:d.error})}else{c.messages.push({r:'a',t:d.reply});c.title=d.title;c.booking=d.booking;c.quick=d.quick||[];c.isNew=false}}).catch(function(){c.messages.push({r:'a',t:'صار خلل بالاتصال، جرب ترسل مرة ثانية.'})}).then(function(){busy=false;c.wait=false;$('send').disabled=false;draw()})}
+$('f').onsubmit=function(e){e.preventDefault();if(busy)return;var t=$('in').value;$('in').value='';send(t)};
+$('new').onclick=add;
+$('del').onclick=function(){remove(cur)};
+$('menu').onclick=function(){$('side').classList.toggle('open')};
+add();
+api({action:'load'}).then(function(d){var old=d.chats||[];if(!old.length)return;var keep=chats.filter(function(x){return x.messages.length});chats=keep.concat(old);if(!keep.length){cur=chats[0]}draw()}).catch(function(){});
+</script></body></html>

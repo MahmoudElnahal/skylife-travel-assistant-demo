@@ -1,0 +1,1078 @@
+{
+  "name": "Skylife Demo - Web Chat",
+  "nodes": [
+    {
+      "id": "a84635ad-e941-47cf-a584-cab7840d8683",
+      "name": "Chat Page",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "skylife-saeed",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "d3cc609e-3093-4bb9-ab9e-86944ac9d448",
+      "name": "Send Page",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<title>سعيد | مستشار السعادة (نموذج تجريبي)</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap\" rel=\"stylesheet\">\n<style>\n*{box-sizing:border-box;margin:0;padding:0}\nhtml,body{height:100%}\nbody{font-family:Tajawal,Tahoma,sans-serif;background:linear-gradient(160deg,#0b4f6c,#1a9aaa);color:#12303d}\nbutton,input{font:inherit}\nbutton{cursor:pointer;border:0}\n#app{height:100%;height:100dvh;max-width:1080px;margin:auto;display:flex;background:#f4f8f9;overflow:hidden}\n#side{width:270px;background:#fff;border-left:1px solid #dbe6ea;display:flex;flex-direction:column;padding:12px;gap:10px}\n#new{background:#f5a000;color:#fff;font-weight:800;border-radius:12px;padding:12px}\n#list{overflow:auto;flex:1;display:flex;flex-direction:column;gap:6px}\n.item{display:flex;align-items:center;border:1px solid #dbe6ea;border-radius:10px;background:#fff}\n.item.on{border-color:#0b4f6c;background:#e8f4f7}\n.item .t{flex:1;text-align:right;background:none;padding:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#12303d}\n.item .x{background:none;color:#a33;padding:8px 10px}\n#main{flex:1;display:flex;flex-direction:column;min-width:0}\nheader{background:#fff;border-bottom:3px solid #f5a000;padding:10px 12px;display:flex;align-items:center;gap:10px}\nheader img{height:38px;max-width:110px;object-fit:contain}\nheader .who{flex:1;min-width:0}\nheader b{display:block;color:#0b4f6c;font-size:17px}\nheader small{color:#1d8a4e}\nheader button{background:#e8f4f7;color:#0b4f6c;border-radius:10px;padding:8px 10px;font-weight:700}\n#menu{display:none}\n.demo{background:#fff6dd;color:#6b4a00;font-size:12px;text-align:center;padding:5px 8px}\n#card{display:none;margin:10px 12px 0;background:#fff;border:1px solid #dbe6ea;border-right:5px solid #f5a000;border-radius:12px;padding:10px 12px;font-size:14px}\n#card .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}\n#card button,.chip{background:#e8f4f7;color:#0b4f6c;border-radius:20px;padding:7px 12px;font-weight:700;font-size:13px}\n#msgs{flex:1;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}\n.m{max-width:84%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}\n.a{align-self:flex-start;background:#fff;border:1px solid #dbe6ea;border-top-right-radius:4px}\n.u{align-self:flex-end;background:#0b4f6c;color:#fff;border-top-left-radius:4px}\n.typing{color:#5b7480}\n#chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;flex-shrink:0}\n.chip{white-space:nowrap;border:1px solid #bcd9e0}\nform{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dbe6ea}\n#in{flex:1;min-width:0;border:1px solid #c5d8de;border-radius:22px;padding:11px 16px;font-size:16px;outline:none}\n#in:focus{border-color:#1a9aaa}\n#send{background:#0b4f6c;color:#fff;border-radius:22px;padding:0 20px;font-weight:800}\n#send:disabled{opacity:.5}\n@media(max-width:720px){\n#side{position:fixed;top:0;bottom:0;right:0;z-index:5;transform:translateX(105%);transition:transform .2s;box-shadow:-8px 0 24px #0003}\n#side.open{transform:none}\n#menu{display:block}\n}\n</style></head><body>\n<div id=\"app\">\n<aside id=\"side\">\n<button id=\"new\">+ محادثة جديدة</button>\n<div id=\"list\"></div>\n<small style=\"color:#5b7480\">مسح المحادثة ما يلغي الحجز. للإلغاء اطلبه من سعيد.</small>\n</aside>\n<div id=\"main\">\n<header>\n<button id=\"menu\" aria-label=\"المحادثات\">☰</button>\n<div class=\"who\"><b>سعيد · مستشار السعادة</b><small>● متصل الآن · مساعد ذكي</small></div>\n<button id=\"del\">مسح</button>\n</header>\n<div class=\"demo\">نموذج تجريبي مقترح من محمود النحال، وليس موقعاً رسمياً للشركة. استخدم بيانات تجريبية.</div>\n<div id=\"card\"></div>\n<div id=\"msgs\"></div>\n<div id=\"chips\"></div>\n<form id=\"f\"><input id=\"in\" autocomplete=\"off\" maxlength=\"800\" placeholder=\"اكتب رسالتك لسعيد...\"><button id=\"send\" type=\"submit\">إرسال</button></form>\n</div>\n</div>\n<script>\nvar API='https://YOUR-N8N-INSTANCE/webhook/skylife-saeed-api';\nfunction rid(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a,function(x){return (x+256).toString(16).slice(1)}).join('')}\nvar V='';\nV=(location.hash||'').replace('#v=','');\nif(!V||V.length<20){try{V=localStorage.getItem('sl_v')||''}catch(e){}}\nif(!V||V.length<20){V=rid()}\ntry{localStorage.setItem('sl_v',V)}catch(e){}\ntry{location.hash='v='+V}catch(e){}\nvar chats=[],cur=null,busy=false;\nvar $=function(i){return document.getElementById(i)};\nvar HELLO='هلا والله، أنا سعيد مستشار السعادة. وين خاطرك تغير جو هالمرة؟';\nvar START=['أبغي مكان دافي','عروض جورجيا','المالديف لشخصين','Do you speak English?'];\nfunction el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}\nfunction fresh(){return {sid:rid().slice(0,10),title:'محادثة جديدة',messages:[],booking:null,quick:START,isNew:true}}\nfunction drawList(){var L=$('list');L.textContent='';chats.forEach(function(c){var d=el('div','item'+(c===cur?' on':''));var t=el('button','t',c.title);t.onclick=function(){cur=c;$('side').classList.remove('open');draw()};var x=el('button','x','✕');x.setAttribute('aria-label','مسح');x.onclick=function(){remove(c)};d.appendChild(t);d.appendChild(x);L.appendChild(d)})}\nfunction bubble(r,t){var b=el('div','m '+(r==='u'?'u':'a'),t);b.dir='auto';$('msgs').appendChild(b);return b}\nfunction drawCard(){var k=$('card'),b=cur.booking;k.textContent='';if(!b){k.style.display='none';return}k.style.display='block';k.appendChild(el('b','','طلبك '+b.ref+' · '+b.status));k.appendChild(el('div','',[b.destination,b.travel_date,b.travellers?b.travellers+' مسافرين':''].filter(Boolean).join(' · ')));if(b.status!=='ملغي'){var a=el('div','acts');[['تغيير الموعد','أبغي أغير موعد السفر'],['تعديل بياناتي','أبغي أعدل بياناتي'],['إلغاء الحجز','أبغي ألغي الحجز']].forEach(function(p){var n=el('button','',p[0]);n.onclick=function(){send(p[1])};a.appendChild(n)});k.appendChild(a)}}\nfunction draw(){drawList();drawCard();var M=$('msgs');M.textContent='';if(!(cur.messages[0]&&cur.messages[0].r==='a'))bubble('a',HELLO);cur.messages.forEach(function(m){bubble(m.r,m.t)});if(cur.wait){bubble('a','سعيد يكتب...').classList.add('typing')}var C=$('chips');C.textContent='';(cur.quick||[]).forEach(function(q){var n=el('button','chip',q);n.type='button';n.onclick=function(){send(q)};C.appendChild(n)});M.scrollTop=M.scrollHeight}\nfunction api(body){body.v=V;return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error('x');return r.json()})}\nfunction add(){$('side').classList.remove('open');var e=chats.filter(function(x){return !x.messages.length})[0];if(!e){e=fresh();chats.unshift(e)}cur=e;draw()}\nfunction remove(c){if(!confirm('تمسح هالمحادثة؟'))return;if(!c.isNew){api({action:'delete',sid:c.sid}).catch(function(){})}chats=chats.filter(function(x){return x!==c});if(cur===c){cur=chats[0]||null}if(!cur){add()}else{draw()}}\nfunction send(text){text=(text||'').trim();if(!text||busy)return;busy=true;$('send').disabled=true;var c=cur;c.messages.push({r:'u',t:text});c.quick=[];c.wait=true;draw();api({action:'send',sid:c.sid,text:text}).then(function(d){if(d.error){c.messages.push({r:'a',t:d.error})}else{c.messages.push({r:'a',t:d.reply});c.title=d.title;c.booking=d.booking;c.quick=d.quick||[];c.isNew=false}}).catch(function(){c.messages.push({r:'a',t:'صار خلل بالاتصال، جرب ترسل مرة ثانية.'})}).then(function(){busy=false;c.wait=false;$('send').disabled=false;draw()})}\n$('f').onsubmit=function(e){e.preventDefault();if(busy)return;var t=$('in').value;$('in').value='';send(t)};\n$('new').onclick=add;\n$('del').onclick=function(){remove(cur)};\n$('menu').onclick=function(){$('side').classList.toggle('open')};\nadd();\napi({action:'load'}).then(function(d){var old=d.chats||[];if(!old.length)return;var keep=chats.filter(function(x){return x.messages.length});chats=keep.concat(old);if(!keep.length){cur=chats[0]}draw()}).catch(function(){});\n</script></body></html>",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "6300e16a-9188-4383-9b28-9a95ee3ca7dc",
+      "name": "Chat API",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        704
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "skylife-saeed-api",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      }
+    },
+    {
+      "id": "6ca53aad-f0ed-4fd4-ba09-c49acd53184e",
+      "name": "Get Chats",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        704
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_DATA_TABLE_ID"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "visitor",
+              "condition": "eq",
+              "keyValue": "={{ String($json.body.v || \"none\").slice(0, 40) }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "d4d84b63-862c-478a-94e6-da17095719f4",
+      "name": "Route",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        704
+      ],
+      "parameters": {
+        "jsCode": "\nconst b = $('Chat API').first().json.body || {};\nconst v = String(b.v || '').slice(0, 40);\nconst sid = String(b.sid || '').replace(/[^a-z0-9]/gi, '').slice(0, 16);\nlet action = ['send','load','delete'].includes(b.action) ? b.action : 'load';\nconst rows = $input.all().map(i => i.json).filter(r => r.visitor);\nconst parse = r => { try { return JSON.parse(r.data); } catch (e) { return { messages: [] }; } };\nconst text = String(b.text || '').trim().slice(0, 800);\nconst row = rows.find(r => r.sid === sid);\nconst s = row ? parse(row) : { messages: [] };\nlet error = '';\nif (v.length < 20 || (action !== 'load' && !sid)) { action = 'load'; }\nif (action === 'send') {\n  const st = $getWorkflowStaticData('global');\n  const day = new Date().toISOString().slice(0, 10);\n  if (st.day !== day) { st.day = day; st.n = 0; }\n  st.n += 1;\n  if (!text) error = 'اكتب رسالتك أول.';\n  else if (st.n > 600 || (s.messages || []).length > 120) error = 'وصلنا حد النسخة التجريبية، افتح محادثة جديدة أو جرب لاحقاً.';\n}\nconst chats = rows.sort((a, c) => String(c.updatedAt).localeCompare(String(a.updatedAt))).slice(0, 20).map(r => { const d = parse(r); return { sid: r.sid, title: r.title, messages: d.messages || [], booking: d.booking || null, quick: [] }; });\nreturn [{ json: { action, v, sid, text, error, chats, session: s, contact_id: row ? (row.contact_id || '') : '', deal_id: row ? (row.deal_id || '') : '' } }];\n"
+      }
+    },
+    {
+      "id": "b3542174-0441-495a-9f2b-6d33d61d88cb",
+      "name": "Is Send?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        704
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.action === \"send\" && !$json.error }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "94a7f218-ac77-4eb9-a0c4-fbb537aaaeb5",
+      "name": "Read Packages",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        512
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Packages"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "7e2b84b4-7840-4c95-8247-a2340a1c5343",
+      "name": "Build Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        512
+      ],
+      "parameters": {
+        "jsCode": "\nconst r = $('Route').first().json;\nconst rows = $input.all().map(i => i.json).map(p => [p.package_id, p.name, p.destination, p.days + ' days', p.price_from_aed ? 'from ' + p.price_from_aed + ' AED' : 'price on request', p.note || ''].join(' | '));\n// Sample offers. Replace them with the confirmed details of your own packages.\nconst details = [\n'[TR001 Coast Escape, 6 days, from 2000 AED] Sample Beach Hotel (4 stars) or similar, breakfast, airport transfers, private car with driver. Not included: international flights, visa, lunch and dinner, insurance.',\n '[TR002 Mountain Week, 7 days, from 3500 AED] Sample City Hotel (4 stars), breakfast, airport transfers. Price per person: 2 travellers = 3900, 4 = 3700, 6 = 3500.'\n].join(' ');\nconst s = r.session;\nconst lead = s.lead || {};\nconst names = { name: 'الاسم', whatsapp: 'رقم الواتساب', email: 'الإيميل', destination: 'الوجهة', travel_date: 'تاريخ السفر', travellers: 'عدد المسافرين', budget_aed: 'الميزانية', nationality: 'الجنسية', special_needs: 'طلبات خاصة' };\nconst missing = Object.keys(names).filter(k => !lead[k]).map(k => names[k]);\nconst system = [\n 'أنت سعيد، مستشار السعادة في سكاي لايف للعطلات (نسخة تجريبية). أنت مساعد ذكي، ولو سألك العميل هل أنت إنسان قل الحقيقة.',\n 'تاريخ اليوم ' + new Date().toISOString().slice(0, 10) + '.',\n 'تكلم بلهجة إماراتية ودودة مثل موظف مبيعات شاطر، ورد بالإنجليزية لو كتب العميل بالإنجليزية. بدون إيموجي وبدون رموز تنسيق. ردود قصيرة.',\n 'رد على كلامه أولاً ثم اسأل سؤالاً واحداً فقط. اجمع الخانات الناقصة بشكل غير مباشر داخل السوالف وبسبب واضح، مثلاً: عشان أرسل لك العرض وش إيميلك. لا تطلب كل شي مرة واحدة ولا تعيد سؤالاً انجاب. لو رفض لا تلح.',\n 'الخانات الناقصة: ' + (missing.join('، ') || 'لا يوجد'),\n 'المعروف عن العميل: ' + JSON.stringify(lead),\n 'الطلب الحالي: ' + JSON.stringify(s.booking || null),\n 'الحجز: لما يبغي يحجز تأكد من الوجهة والتاريخ والعدد والاسم والرقم، ثم لخص واطلب موافقته. بعد موافقته فقط اجعل intent = book. قل إن الطلب تسجل والمستشار يؤكده كتابةً قبل أي دفع، ولا تقل إن الحجز مؤكد. رقم الطلب يضيفه النظام، لا تخترعه.',\n 'التعديل: لو غير التاريخ أو العدد أو الوجهة أو بياناته لطلب موجود اجعل intent = modify. الإلغاء: اسأله متأكد، وبعد تأكيده اجعل intent = cancel. شكوى أو استرداد: اعتذر باختصار، intent = complaint و urgent = true.',\n 'لا تخترع سعراً أو فندقاً أو خدمة، والأسعار بالدرهم وقابلة للتأكيد. لا تضمن التأشيرة. اقترح باكدجين كحد أقصى. في الشتاء بوكيت وتايلاند والمالديف وزنجبار دافية، وجورجيا وأذربيجان وتركيا وأوروبا باردة.',\n 'أرجع JSON فقط بالمفاتيح: reply, name, whatsapp, email, nationality, destination, travel_date, travellers, budget_aed, package_id, special_needs, intent (none أو book أو modify أو cancel أو complaint), handoff, urgent, quick (قائمة من 0 إلى 3 ردود قصيرة جداً مقترحة للعميل). املأ الخانة فقط بما قاله العميل، والمجهول فارغ.',\n 'الكتالوج:', rows.join(String.fromCharCode(10)), 'تفاصيل مؤكدة: ' + details\n].join(String.fromCharCode(10));\nconst history = (s.messages || []).slice(-20).map(m => ({ role: m.r === 'u' ? 'user' : 'assistant', content: m.t }));\nreturn [{ json: { body: { model: 'gpt-4.1-mini', temperature: 0.5, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: system }, ...history, { role: 'user', content: r.text }] } } }];\n"
+      }
+    },
+    {
+      "id": "ae48e986-1607-4384-8d44-a28da32839be",
+      "name": "Ask OpenAI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1344,
+        512
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify(Object.assign({ }, $json.body, { messages: $json.body.messages.map(m => m.role === \"assistant\" ? { role: \"assistant\", content: JSON.stringify({ reply: m.content }) } : m).concat([{ role: \"system\", content: \"تعليمات مهمة: الإيميل اختياري ولا يوقف الحجز. إذا الوجهة والتاريخ والعدد والاسم والرقم موجودة والعميل يبغي يحجز، لخص واطلب موافقته، وإذا وافق اجعل intent = book حتى لو الإيميل ناقص. لا تقل إنك سجلت أو عدلت أو ألغيت شيئاً إلا لو الطلب الحالي موجود أو intent = book في هذا الرد. قيم quick ردود بلسان العميل وليست أسئلة.\" }]), response_format: { type: \"json_schema\", json_schema: { name: \"turn\", strict: true, schema: { type: \"object\", additionalProperties: false, required: [\"reply\",\"name\",\"whatsapp\",\"email\",\"nationality\",\"destination\",\"travel_date\",\"travellers\",\"budget_aed\",\"package_id\",\"special_needs\",\"intent\",\"handoff\",\"urgent\",\"quick\"], properties: Object.fromEntries([\"reply\",\"name\",\"whatsapp\",\"email\",\"nationality\",\"destination\",\"travel_date\",\"travellers\",\"budget_aed\",\"package_id\",\"special_needs\",\"intent\",\"handoff\",\"urgent\",\"quick\"].map(k => [k, k === \"quick\" ? { type: \"array\", items: { type: \"string\" } } : k === \"handoff\" || k === \"urgent\" ? { type: \"boolean\" } : k === \"travellers\" || k === \"budget_aed\" ? { type: \"number\" } : k === \"intent\" ? { type: \"string\", enum: [\"none\",\"book\",\"modify\",\"cancel\",\"complaint\"] } : { type: \"string\" } ])) } } } })) }}",
+        "options": {
+          "timeout": 40000
+        }
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "REPLACE_ME",
+          "name": "OpenAI account"
+        }
+      },
+      "retryOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "5f778b9d-7e7f-4c1e-a513-fec526e0425c",
+      "name": "Apply Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        512
+      ],
+      "parameters": {
+        "jsCode": "const r = $('Route').first().json;\nlet o = {};\ntry { o = JSON.parse($input.first().json.choices[0].message.content); } catch (e) { o = {}; }\nfunction tel(v, nat) {\n  let s = String(v || '').replace(/[\\u0660-\\u0669]/g, c => c.charCodeAt(0) - 1632).replace(/[^0-9+]/g, '');\n  const intl = s.startsWith('+') || s.startsWith('00');\n  let d = s.replace(/[^0-9]/g, '');\n  if (s.startsWith('00')) d = d.slice(2);\n  d = d.replace(/^9710?(?=1[0125]\\d{8}$)/, '20').replace(/^(971|966|20)0/, '$1');\n  let known = intl || /^(971|966|968|974|965|973)\\d{7,9}$|^201\\d{9}$/.test(d);\n  if (!known && /^0?1[0125]\\d{8}$/.test(d)) { d = '20' + d.replace(/^0/, ''); known = true; }\n  if (!known && /^0?5\\d{8}$/.test(d)) { d = (/سعود|saudi/i.test(nat || '') ? '966' : '971') + d.replace(/^0/, ''); known = true; }\n  if (d.length < 8 || d.length > 15) return '';\n  return (known ? '+' : '') + d;\n}\nconst s = r.session;\nconst lead = { ...(s.lead || {}) };\nif (lead.whatsapp) lead.whatsapp = tel(lead.whatsapp, lead.nationality) || lead.whatsapp;\nconst before = { ...lead };\nfor (const k of ['name','nationality','destination','travel_date','package_id','special_needs']) if (o[k]) lead[k] = String(o[k]).slice(0, 200);\nconst phone = tel(o.whatsapp, lead.nationality);\nif (phone) lead.whatsapp = phone;\nconst email = String(o.email || '').trim().toLowerCase();\nif (/^[^@ ]+@[^@ ]+[.][a-z]{2,}$/.test(email)) lead.email = email;\nif (Number(o.travellers) > 0) lead.travellers = Number(o.travellers);\nif (Number(o.budget_aed) > 0) lead.budget_aed = Number(o.budget_aed);\nlet reply = String(o.reply || 'السموحة، صار عندي خلل بسيط. ممكن تعيد رسالتك؟');\nlet booking = s.booking ? { ...s.booking } : null;\nconst open = booking && booking.status !== 'ملغي';\nlet event = '';\nlet fixed = false;\nconst ready = lead.destination && lead.travel_date && lead.travellers && lead.name && lead.whatsapp;\nconst copy = () => ({ destination: lead.destination, travel_date: lead.travel_date, travellers: lead.travellers });\nconst said = String(r.text || '').trim();\nconst english = /[a-z]/i.test(said) && !/[\\u0600-\\u06FF]/.test(said);\nconst summary = () => [lead.destination, lead.travel_date, lead.travellers ? (english ? lead.travellers + ' travellers' : 'عدد المسافرين ' + lead.travellers) : ''].filter(Boolean).join(english ? ', ' : '، ');\nconst asks = /توافق|أأكد|مضبوط|أسجل|أكمل الحجز|confirm/i;\nconst lastBot = String(((s.messages || []).filter(m => m.r === 'a').pop() || {}).t || '');\nconst yes = /^(نعم|ايوه|أيوه|اي نعم|تمام|أوافق|اوافق|موافق|أكد|اكد|أرسل العرض|yes|ok|confirm)/i.test(said) && asks.test(lastBot);\nif (yes && !open && o.intent !== 'cancel') o.intent = 'book';\nif (o.intent === 'book' && ready && !open) {\n  booking = { ref: 'SL-' + String(Math.floor(1000 + Math.random() * 9000)), status: 'طلب حجز', ...copy() };\n  event = 'طلب حجز جديد';\n  fixed = true;\n  reply = english\n    ? 'Done ' + lead.name + ', your request ' + booking.ref + ' is registered: ' + summary() + '. A consultant will confirm it in writing on WhatsApp before any payment.'\n    : 'تم يا ' + lead.name + '، سجلت طلبك برقم ' + booking.ref + ': ' + summary() + '. المستشار بيتواصل وياك على الواتساب ويأكده كتابةً قبل أي دفع.';\n} else if (o.intent === 'cancel' && open) {\n  booking.status = 'ملغي';\n  event = 'إلغاء طلب';\n} else if (open && ['destination','travel_date','travellers','whatsapp','name','email','special_needs'].some(k => String(before[k] || '') !== String(lead[k] || ''))) {\n  booking = { ...booking, status: 'طلب تعديل', ...copy() };\n  event = 'تعديل على طلب';\n  fixed = true;\n  reply = english\n    ? 'Done, I updated request ' + booking.ref + ': ' + summary() + '. A consultant will confirm it with you.'\n    : 'تم، عدلت طلبك ' + booking.ref + ': ' + summary() + '. المستشار بيأكده وياك.';\n} else if (o.intent === 'complaint') {\n  event = 'شكوى عاجلة';\n}\nif (!fixed && open && asks.test(reply) && o.intent !== 'cancel') {\n  reply = reply.split(/(?<=[.!؟?])\\s+/).filter(x => !asks.test(x)).join(' ') || 'طلبك مسجل برقم ' + booking.ref + '. تبغى شي ثاني؟';\n}\nconst messages = [...(s.messages || []), { r: 'u', t: r.text }, { r: 'a', t: reply }];\nconst title = (lead.destination ? lead.destination + (lead.name ? ' · ' + lead.name : '') : (lead.name || (messages[0] || {}).t || 'محادثة')).slice(0, 40);\nconst score = lead.whatsapp && lead.destination && lead.travel_date && lead.travellers ? 'hot' : (lead.destination ? 'warm' : 'cold');\nconst created = s.created || new Date().toISOString();\nconst lead_id = s.lead_id || '';\nconst data = JSON.stringify({ messages, lead, booking, created, lead_id });\nconst quick = !fixed && Array.isArray(o.quick) ? o.quick.slice(0, 3).map(q => String(q).slice(0, 40)) : [];\nconst handoff = !!(o.handoff || event);\nconst urgent = !!(o.urgent || o.intent === 'complaint');\nreturn [{ json: { visitor: r.v, sid: r.sid, title, data, reply, booking, quick, lead, score, event, handoff, urgent, user_message: r.text, created, lead_id, contact_id: r.contact_id, deal_id: r.deal_id } }];"
+      }
+    },
+    {
+      "id": "cf91bd9d-d2cf-4f00-aa04-bd5a2418ad47",
+      "name": "Save Chat",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1792,
+        512
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_DATA_TABLE_ID"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "visitor",
+              "condition": "eq",
+              "keyValue": "={{ $json.visitor }}"
+            },
+            {
+              "keyName": "sid",
+              "condition": "eq",
+              "keyValue": "={{ $json.sid }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "visitor": "={{ $json.visitor }}",
+            "sid": "={{ $json.sid }}",
+            "title": "={{ $json.title }}",
+            "data": "={{ $json.data }}"
+          }
+        }
+      }
+    },
+    {
+      "id": "fcd7102b-271d-41ba-acbc-1abf2bb9b7bb",
+      "name": "Answer",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        2016,
+        512
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ reply: $(\"Apply Reply\").first().json.reply, title: $(\"Apply Reply\").first().json.title, booking: $(\"Apply Reply\").first().json.booking, quick: $(\"Apply Reply\").first().json.quick.filter(q => !q.includes(\"؟\") && !q.includes(\"?\")) }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "5abe412f-5a4a-446c-a29d-3276432144de",
+      "name": "Is Delete?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        800
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.action === \"delete\" }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "84bd2add-25e7-4559-a50a-19be32ef83ea",
+      "name": "Delete Chat",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        704
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_DATA_TABLE_ID"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "visitor",
+              "condition": "eq",
+              "keyValue": "={{ $json.v }}"
+            },
+            {
+              "keyName": "sid",
+              "condition": "eq",
+              "keyValue": "={{ $json.sid }}"
+            }
+          ]
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "f5c76846-684c-467e-a077-c4a76c09731a",
+      "name": "Deleted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1344,
+        704
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "073eb099-7e4a-4601-96fb-d7ab3a22b5c2",
+      "name": "Send List",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1120,
+        896
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.error ? { error: $json.error } : { chats: $json.chats }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "a62b5a67-2862-476c-8274-929a7c72a05f",
+      "name": "Log Row",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        224
+      ],
+      "parameters": {
+        "jsCode": "const p = $('Apply Reply').first().json;\nconst l = p.lead;\nreturn [{ json: { timestamp: new Date().toISOString(), chat_id: 'WEB-' + p.sid, name: l.name || '', user_message: p.user_message, bot_reply: p.reply, destination: l.destination || '', travel_date: l.travel_date || '', travellers: l.travellers || '', budget_aed: l.budget_aed || '', nationality: l.nationality || '', whatsapp: l.whatsapp ? \"'\" + l.whatsapp : '', package_id: l.package_id || '', lead_score: p.score, handoff: p.handoff ? 'yes' : 'no' } }];"
+      }
+    },
+    {
+      "id": "17fe9d6b-3452-4e5a-9305-538b395b56bf",
+      "name": "Log Message",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2464,
+        224
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Logs"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "1a59d342-cee5-4e44-9221-53f6f3bcbba2",
+      "name": "Lead Row",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        416
+      ],
+      "parameters": {
+        "jsCode": "const p = $('Apply Reply').first().json;\nconst l = p.lead;\nconst row = { lead_id: p.lead_id || 'WEB-' + p.sid, timestamp: p.created, source: p.lead_id ? 'Form' : 'Web Chat', chat_id: 'web-' + p.visitor.slice(0, 8), lead_score: p.score, handoff: p.handoff ? 'yes' : 'no', urgent: p.urgent ? 'yes' : 'no', status: p.booking ? p.booking.status : 'جديد' };\nfor (const k of ['name','whatsapp','nationality','destination','travel_date','travellers','budget_aed','package_id','special_needs','email']) if (l[k]) row[k] = l[k];\nif (row.whatsapp) row.whatsapp = \"'\" + row.whatsapp;\nif (p.booking) row.booking_ref = p.booking.ref;\nreturn [{ json: row }];"
+      }
+    },
+    {
+      "id": "5e8c1e83-d7ea-45f9-96e7-fa1e62443f56",
+      "name": "Upsert Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2464,
+        416
+      ],
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "lead_id"
+          ],
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "handlingExtraData": "insertInNewColumn"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "a4466f0d-1711-4860-b8ff-996c9c4113c4",
+      "name": "Has Contact Info?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2240,
+        608
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ !!($(\"Apply Reply\").first().json.lead.name && ($(\"Apply Reply\").first().json.lead.whatsapp || $(\"Apply Reply\").first().json.lead.email)) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "d5b37c46-a38b-42ce-82b3-51ae2b088a4f",
+      "name": "Find Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2464,
+        608
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/contacts/search",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ filterGroups: [[\"phone\", $(\"Apply Reply\").first().json.lead.whatsapp], [\"email\", $(\"Apply Reply\").first().json.lead.email]].filter(x => x[1]).map(x => ({ filters: [{ propertyName: x[0], operator: \"EQ\", value: x[1] }] })) }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "REPLACE_ME",
+          "name": "HubSpot private app"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "e49b6cb3-20a0-40b6-9808-34c21b4aa40c",
+      "name": "Save Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2688,
+        608
+      ],
+      "parameters": {
+        "method": "={{ $json.total > 0 ? \"PATCH\" : \"POST\" }}",
+        "url": "={{ \"https://api.hubapi.com/crm/v3/objects/contacts\" + ($json.total > 0 ? \"/\" + $json.results[0].id : \"\") }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ properties: Object.fromEntries(Object.entries({ firstname: $(\"Apply Reply\").first().json.lead.name, phone: $(\"Apply Reply\").first().json.lead.whatsapp, email: $(\"Apply Reply\").first().json.lead.email, travel_destination: $(\"Apply Reply\").first().json.lead.destination, travel_date: $(\"Apply Reply\").first().json.lead.travel_date, travellers_count: $(\"Apply Reply\").first().json.lead.travellers, travel_budget_aed: $(\"Apply Reply\").first().json.lead.budget_aed, travel_package_id: $(\"Apply Reply\").first().json.lead.package_id, travel_lead_score: $(\"Apply Reply\").first().json.score }).filter(x => x[1])) }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "REPLACE_ME",
+          "name": "HubSpot private app"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "5aad0069-9f74-4a82-9876-79c88592ed15",
+      "name": "Has Booking?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2912,
+        608
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ !!($(\"Apply Reply\").first().json.booking && $json.id) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "56389f24-9315-44fc-99a1-f9ea43c0bc07",
+      "name": "Save Deal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3136,
+        608
+      ],
+      "parameters": {
+        "method": "={{ $(\"Apply Reply\").first().json.deal_id ? \"PATCH\" : \"POST\" }}",
+        "url": "={{ \"https://api.hubapi.com/crm/v3/objects/deals\" + ($(\"Apply Reply\").first().json.deal_id ? \"/\" + $(\"Apply Reply\").first().json.deal_id : \"\") }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify(Object.assign({ properties: { dealname: \"DEMO \" + $(\"Apply Reply\").first().json.booking.ref + \" - \" + $(\"Apply Reply\").first().json.lead.name + \" - \" + $(\"Apply Reply\").first().json.booking.destination, dealstage: $(\"Apply Reply\").first().json.booking.status === \"ملغي\" ? \"closedlost\" : \"appointmentscheduled\", pipeline: \"default\", amount: $(\"Apply Reply\").first().json.lead.budget_aed || \"\" } }, $(\"Apply Reply\").first().json.deal_id ? {} : { associations: [{ to: { id: $json.id }, types: [{ associationCategory: \"HUBSPOT_DEFINED\", associationTypeId: 3 }] }] })) }}",
+        "options": {}
+      },
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "REPLACE_ME",
+          "name": "HubSpot private app"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "66b00c4a-f3d8-4d52-a871-60d7ef7e7d5f",
+      "name": "Keep CRM Ids",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3360,
+        608
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_DATA_TABLE_ID"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "visitor",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Apply Reply\").first().json.visitor }}"
+            },
+            {
+              "keyName": "sid",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Apply Reply\").first().json.sid }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "contact_id": "={{ $(\"Save Contact\").first().json.id || \"\" }}",
+            "deal_id": "={{ $json.id || $(\"Apply Reply\").first().json.deal_id }}"
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "c723844f-12e5-418d-b4e2-b0a777f8d767",
+      "name": "Needs Sales?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2240,
+        800
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ !!$(\"Apply Reply\").first().json.event }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dada3214-b74f-4baf-ab2c-d0b3f955354f",
+      "name": "Alert Sales",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2464,
+        800
+      ],
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "={{ [\"تنبيه للمبيعات: \" + $(\"Apply Reply\").first().json.event, $(\"Apply Reply\").first().json.booking ? $(\"Apply Reply\").first().json.booking.ref + \" (\" + $(\"Apply Reply\").first().json.booking.status + \")\" : \"\", [$(\"Apply Reply\").first().json.lead.name, $(\"Apply Reply\").first().json.lead.whatsapp, $(\"Apply Reply\").first().json.lead.email].filter(Boolean).join(\" | \"), [$(\"Apply Reply\").first().json.lead.destination, $(\"Apply Reply\").first().json.lead.travel_date, $(\"Apply Reply\").first().json.lead.travellers].filter(Boolean).join(\" | \"), \"من شات الويب WEB-\" + $(\"Apply Reply\").first().json.sid].filter(Boolean).join(String.fromCharCode(10)).replace(/[<>&]/g, \" \") }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_ME",
+          "name": "Telegram bot"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "89c1c2ae-714c-480a-8f9e-6df2b3b7d4d8",
+      "name": "Confirm Once",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1900,
+        -260
+      ],
+      "parameters": {
+        "jsCode": "const j = $input.first().json;\nj.body.temperature = 0.2;\nj.body.messages.push({ role: 'system', content: 'اطلب موافقة العميل على الحجز مرة واحدة فقط. أول ما يقول نعم أو أوافق أو تمام اجعل intent = book. لا تكرر ملخص الطلب. إذا الطلب الحالي موجود وغير ملغي فلا تطلب موافقة ولا تأكيد ولا إيميل مرة ثانية، فقط جاوب على سؤاله باختصار.' });\nj.body.messages.push({ role: 'system', content: 'قواعد صارمة: مصدرك الوحيد هو الكتالوج والتفاصيل المؤكدة. لا تتكلم عن وجهة أو سعر أو فندق أو خدمة غير موجودة ولا تمدحها. لو طلب وجهة غير موجودة (مثلاً الأقصر) قل بوضوح إنها غير متوفرة حالياً واعرض وجهتين كحد أقصى من الكتالوج بأسعارها، واترك destination فارغ. أي سؤال خارج رحلات سكاي لايف (أسعار خضار أو ذهب أو أخبار أو معلومات عامة) اعتذر بجملة وقل إنك تساعد في رحلات سكاي لايف فقط.' });\nj.body.messages.push({ role: 'system', content: 'لو طلب العميل إنساناً أو موظفاً أو مديراً أو قال إنه لا يريد كلام البوت، أو انتقد أو اشتكى: اعتذر بجملة، وقل إنك بلغت المسؤول ومستشار بشري بيتواصل وياه، ولو ما عندك رقمه اطلب رقم الواتساب فقط. لا تعرض حجزاً ولا تجادل ولا تعد بوقت محدد.' });\nreturn [{ json: j }];"
+      }
+    },
+    {
+      "id": "4a99eee2-a1c4-4adc-9b01-7870193bd368",
+      "name": "Alert Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        1040
+      ],
+      "parameters": {
+        "jsCode": "const a = $('Apply Reply').first().json;\nconst l = a.lead || {};\nlet history = '';\ntry { history = JSON.parse(a.data).messages.slice(-8, -2).map(m => (m.r === 'u' ? 'customer: ' : 'bot: ') + m.t).join('\\n').slice(-1500); } catch (e) {}\nreturn [{ json: { channel: 'شات الويب', name: l.name, phone: l.whatsapp, destination: l.destination, travel_date: l.travel_date, travellers: l.travellers, budget_aed: l.budget_aed, ref: a.booking ? a.booking.ref : '', is_new_booking: a.event === 'طلب حجز جديد', message: a.user_message, history } }];"
+      }
+    },
+    {
+      "id": "7d3c7697-a0bc-49a0-a542-40bd9a050a8f",
+      "name": "Email Alert",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2464,
+        1040
+      ],
+      "parameters": {
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": false
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_EMAIL_ALERTS_WORKFLOW_ID"
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Chat Page": {
+      "main": [
+        [
+          {
+            "node": "Send Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat API": {
+      "main": [
+        [
+          {
+            "node": "Get Chats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Chats": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Is Send?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Send?": {
+      "main": [
+        [
+          {
+            "node": "Read Packages",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Is Delete?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Packages": {
+      "main": [
+        [
+          {
+            "node": "Build Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask OpenAI": {
+      "main": [
+        [
+          {
+            "node": "Apply Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply Reply": {
+      "main": [
+        [
+          {
+            "node": "Save Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Chat": {
+      "main": [
+        [
+          {
+            "node": "Answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer": {
+      "main": [
+        [
+          {
+            "node": "Log Row",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Lead Row",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Has Contact Info?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Needs Sales?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Delete?": {
+      "main": [
+        [
+          {
+            "node": "Delete Chat",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Chat": {
+      "main": [
+        [
+          {
+            "node": "Deleted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Row": {
+      "main": [
+        [
+          {
+            "node": "Log Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Row": {
+      "main": [
+        [
+          {
+            "node": "Upsert Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Contact Info?": {
+      "main": [
+        [
+          {
+            "node": "Find Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Contact": {
+      "main": [
+        [
+          {
+            "node": "Save Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Contact": {
+      "main": [
+        [
+          {
+            "node": "Has Booking?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Booking?": {
+      "main": [
+        [
+          {
+            "node": "Save Deal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Deal": {
+      "main": [
+        [
+          {
+            "node": "Keep CRM Ids",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs Sales?": {
+      "main": [
+        [
+          {
+            "node": "Alert Sales",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Prompt": {
+      "main": [
+        [
+          {
+            "node": "Confirm Once",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirm Once": {
+      "main": [
+        [
+          {
+            "node": "Ask OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Input": {
+      "main": [
+        [
+          {
+            "node": "Email Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

@@ -1,0 +1,2 @@
+lead_id,timestamp,source,chat_id,name,whatsapp,email,nationality,destination,travel_date,travellers,budget_aed,package_id,special_needs,lead_score,handoff,urgent,status,booking_ref
+WEB-sample0001,2026-01-15T10:00:00Z,Web Chat,web-sample,Sample Client,+971500000000,client@example.com,,Sample Coast,2026-03-10,2,7000,TR001,,hot,yes,no,طلب حجز,SL-0000
